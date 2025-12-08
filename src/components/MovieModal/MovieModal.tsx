@@ -9,7 +9,7 @@ interface MovieModalProps {
 }
 
 function MovieModal({ movie, onClose }: MovieModalProps) {
-  const handleBackdroipClick = (event: React.MouseEvent<HTMLDivElement>) => {
+  const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
       onClose();
     }
@@ -21,10 +21,11 @@ function MovieModal({ movie, onClose }: MovieModalProps) {
         onClose();
       }
     };
-
+    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      document.body.style.overflow = "auto";
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [onClose]);
@@ -32,7 +33,7 @@ function MovieModal({ movie, onClose }: MovieModalProps) {
   return createPortal(
     <div
       className={css.backdrop}
-      onClick={handleBackdroipClick}
+      onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
     >
@@ -45,7 +46,7 @@ function MovieModal({ movie, onClose }: MovieModalProps) {
           &times;
         </button>
         <img
-          src={`https://image.tmdb.org/t/p/original${movie.poster_path}`}
+          src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
           alt={movie.title}
           className={css.image}
         />
@@ -53,10 +54,10 @@ function MovieModal({ movie, onClose }: MovieModalProps) {
           <h2>{movie.title}</h2>
           <p>{movie.overview}</p>
           <p>
-            <strong>Release Date:</strong> ${movie.release_date}
+            <strong>Release Date:</strong> {movie.release_date}
           </p>
           <p>
-            <strong>Rating:</strong> ${movie.vote_average / 10}
+            <strong>Rating:</strong> ${movie.vote_average}
           </p>
         </div>
       </div>
